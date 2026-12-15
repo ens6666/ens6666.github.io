@@ -4,7 +4,7 @@
 
 [▶ 开始游戏](https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n)　·　[📥 存档导入导出](https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=save)　·　[🎮 作弊码](https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=cheat)　·　[📜 更新日志（网页版）](https://ens6666.github.io/changelog.html)　·　[🏠 项目主页](https://ens6666.github.io/)
 
-当前版本 **V5.6.8**　|　游戏数量 **27 款**　|　运行方式 **单文件 HTML，离线可玩** e
+当前版本 **V5.6.8**　|　游戏数量 **27 款**　|　运行方式 **单文件 HTML，离线可玩**
 
 ---
 
