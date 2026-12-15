@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>萝卜乐子 · 更新日志</title>
-<meta name="description" content="萝卜乐子从 V1 到 V5.6.7 的完整更新日志。">
+<meta name="description" content="萝卜乐子从 V1 到 V5.6.8 的完整更新日志。">
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;min-height:100%}
@@ -51,7 +51,21 @@
   <div class="top"><a class="back" href="index.html">← 返回首页</a></div>
   <div class="card">
     <h1>🥕 萝卜乐子 · 更新日志</h1>
-    <p class="lead">从 V1 到 V5.6.7，每一次改动都记在这里。当前线上版本 V5.6.7。</p>
+    <p class="lead">从 V1 到 V5.6.8，每一次改动都记在这里。当前线上版本 V5.6.8。</p>
+
+    <section class="ver">
+      <div class="vh"><b>V5.6.8</b><time>2026-12-15</time><span class="tag">作弊码 + 导入修复</span></div>
+      <ul>
+        <li>新增<em>作弊码 666888</em>：落地页标签栏多了一个「🎮 作弊码 ›」，点进去直接打开作弊码弹窗</li>
+        <li>输对之后乐子币直接变成 <em>999,999,999</em>，6 套皮肤、6 个头饰<em>全部解锁</em></li>
+        <li>验证通过会连播<em>三声上扬音效</em>庆祝；输错则低音提示并清空输入，不会改存档</li>
+        <li>设置页新增「作弊码」区块，随时能再输一次；也支持 <em>?to=cheat</em> 深链直达</li>
+        <li>存档导入<em>变宽容</em>：空格、换行、引号、零宽字符自动清掉，粘成几段也能读</li>
+        <li>结尾被截断（少了 <em>==</em> 补位）不再报错，会自动补齐重试</li>
+        <li>开头被截断时给出明确提示：告诉你读到的是哪几个字符、该从 <em>LUOBO-LEZI-SAVE-V5:</em> 开始复制</li>
+        <li>导入弹窗新增「📋 从剪贴板粘贴」按钮和<em>实时校验</em>，粘完立刻显示能读出多少乐子币、几个角色、几个成就</li>
+      </ul>
+    </section>
 
     <section class="ver">
       <div class="vh"><b>V5.6.7</b><time>2026-12-15</time><span class="tag">直达</span></div>
@@ -72,7 +86,7 @@
         <li>叠加 <em>安全区</em>（safe-area-inset-bottom），iPhone 底部横条不再压住按键</li>
         <li>按键底边距屏幕底预留约 68px，彻底解决“按键卡在底部工具条里”的问题</li>
         <li>游戏屏高度改用 <em>100dvh</em>，地址栏伸缩不再把画面顶出屏幕</li>
-        <li>手机端萝卜障碍跑的进度条从顶部状态卡下方移到聊天框以下，不再和卡片、“5%”文字互相压住</li>
+        <li>手机端萝卜障碍跑的进度条从顶部状态卡下方挪到聊天框以下，不再和卡片、"5%"文字互相压住</li>
         <li><em>电脑端</em>：有鼠标、精度指针且宽度 ≥900px 时自动隐藏虚拟按键，回归键盘操作；触屏笔记本不受影响</li>
         <li><em>平板横屏</em>：按键贴底 40px，左右补安全区，不会被圆角或手势条吃掉</li>
         <li>顶栏、暂停页、页脚的版本号统一为 V5.6.6</li>
