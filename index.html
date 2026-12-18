@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1017">
-<link rel="icon" href="https://ens6666.github.io/luobo-lezi/assets/img01-v2.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.92em' font-size='88'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
 <title>恩少的神秘小游戏库</title>
 <meta name="description" content="恩少的神秘小游戏库：一个装满方块小游戏的角落，点点就玩。首推萝卜乐子 V6.1.3，27 款 2D / 3D 小游戏。">
 <style>
@@ -21,8 +21,8 @@
 
   .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
   .brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
-  .brand h1{font-size:22px;margin:0;letter-spacing:.02em;font-weight:800}
-  .slogan{font-size:13px;color:#8d95a6;margin:0 0 22px;padding-left:50px}
+  .brand h1{font-size:25px;margin:0;letter-spacing:.02em;font-weight:800;line-height:1.25}
+  .slogan{font-size:13px;color:#8d95a6;margin:2px 0 22px}
 
   .hero{
     display:block;text-decoration:none;color:inherit;position:relative;
@@ -101,7 +101,7 @@
     background:radial-gradient(120% 90% at 50% 0%,#252a3a,#12141c 62%);
     color:#e8eaf0;transition:opacity .45s ease
   }
-  #bootSplash .bi{width:78px;height:78px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transition:opacity .3s ease}
+  #bootSplash .bi{width:78px;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:38px;background:linear-gradient(140deg,#ff9a3d,#f5570b);box-shadow:0 14px 34px rgba(245,87,11,.35)}
   #bootSplash .bt{font-size:16px;font-weight:700;letter-spacing:.05em}
   #bootSplash .bw{width:132px;height:4px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
   #bootSplash .bb{width:8%;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#f5570b);transition:width .3s ease}
@@ -111,7 +111,7 @@
 <body>
 
 <div id="bootSplash">
-  <img class="bi" src="https://ens6666.github.io/luobo-lezi/assets/img01-v2.png" alt="" onload="this.style.opacity=1">
+  <div class="bi">🎮</div>
   <div class="bt">恩少的神秘小游戏库</div>
   <div class="bw"><div class="bb" id="bootBar"></div></div>
   <div class="bs" id="bootTxt">正在加载…</div>
@@ -119,7 +119,6 @@
 
 <div class="wrap">
   <div class="brand">
-    <img src="https://ens6666.github.io/luobo-lezi/assets/img01-v2.png" alt="恩少的神秘小游戏库">
     <h1>恩少的神秘小游戏库</h1>
   </div>
   <p class="slogan">一个装满方块小游戏的角落 · 点点就玩，不用下载</p>
