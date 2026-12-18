@@ -1,93 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>萝卜乐子 V6.0.7 · 方块世界，随便造</title>
-<meta name="description" content="萝卜乐子：方块风格的小游戏平台，27 款 2D / 3D 小游戏，点开即玩。">
+<meta name="theme-color" content="#0e1017">
+<link rel="icon" href="https://ens6666.github.io/luobo-lezi/assets/img01-v2.png">
+<title>恩少的神秘小游戏酷</title>
+<meta name="description" content="恩少的神秘小游戏酷：一个装满方块小游戏的角落，点点就玩。首推萝卜乐子 V6.1.3，27 款 2D / 3D 小游戏。">
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
   body{
-    font:16px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-    color:#eef2fa;background:#0f1020;
-    display:flex;align-items:center;justify-content:center;padding:28px 18px;
+    min-height:100vh;
+    background:radial-gradient(120% 80% at 50% 0%,#232839 0%,#151822 45%,#0e1017 100%);
+    color:#e8eaf0;
+    font-family:'PingFang SC','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+    padding:calc(env(safe-area-inset-top) + 26px) 16px calc(env(safe-area-inset-bottom) + 30px);
   }
-  .bg{position:fixed;inset:0;z-index:0;overflow:hidden}
-  .bg img{width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.45) saturate(1.2);transform:scale(1.15)}
-  .card{
-    position:relative;z-index:1;width:100%;max-width:760px;
-    background:rgba(18,20,38,.82);border:1px solid rgba(255,255,255,.1);
-    border-radius:22px;padding:34px 30px 30px;
-    box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(14px);
+  .wrap{max-width:680px;margin:0 auto}
+
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .brand img{width:40px;height:40px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+  .brand h1{font-size:22px;margin:0;letter-spacing:.02em;font-weight:800}
+  .slogan{font-size:13px;color:#8d95a6;margin:0 0 22px;padding-left:50px}
+
+  .hero{
+    display:block;text-decoration:none;color:inherit;position:relative;
+    border-radius:20px;overflow:hidden;background:#171b26;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 18px 44px rgba(0,0,0,.45);
+    transition:transform .18s ease,box-shadow .18s ease;
   }
-  .ver{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;
-       background:rgba(255,160,60,.16);color:#ffb14a;border:1px solid rgba(255,160,60,.35);margin-left:8px;vertical-align:middle}
-  h1{margin:0 0 6px;font-size:30px;letter-spacing:1px}
-  .sub{color:#9fb0cc;margin:0 0 20px;font-size:14px}
-  .cover{width:100%;border-radius:14px;display:block;margin:0 0 20px;border:1px solid rgba(255,255,255,.1)}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-  .tag{font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#cbd5e8;border:1px solid rgba(255,255,255,.08)}
-  .tag-link{font-size:13px;padding:5px 11px;border-radius:999px;text-decoration:none;
-            color:#ffdca8;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.42);
-            transition:background .16s ease,border-color .16s ease}
-  .tag-link:hover{background:rgba(255,176,32,.22);border-color:rgba(255,176,32,.7)}
-  .play{
-    display:inline-flex;align-items:center;gap:10px;
-    background:linear-gradient(135deg,#ff8a3d,#ff5f2e);
-    color:#fff;text-decoration:none;font-weight:700;font-size:18px;
-    padding:15px 30px;border-radius:14px;box-shadow:0 12px 30px rgba(255,95,46,.35);
-    transition:transform .16s ease,box-shadow .16s ease;
+  .hero:active{transform:scale(.985);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .hero .shot{position:relative;aspect-ratio:16/9;background:#0f1219;overflow:hidden}
+  .hero .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,18,0) 62%,rgba(23,27,38,.55) 100%)}
+  .hero .badge{
+    position:absolute;left:14px;top:14px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;
+    color:#ffd9c2;background:rgba(245,87,11,.22);border:1px solid rgba(245,87,11,.45);
+    backdrop-filter:blur(6px)
   }
-  .play:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(255,95,46,.45)}
-  .meta{margin-top:18px;font-size:13px;color:#8b9ab5;line-height:1.9}
-  .repo-wrap{display:flex;align-items:stretch;gap:8px;margin-top:16px}
-  .repo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 12px;
-        border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
-        text-decoration:none;color:#cbd5e8;font-size:14px;transition:background .16s ease}
-  .repo:hover{background:rgba(255,255,255,.09)}
-  .repo img{width:34px;height:34px;border-radius:8px;display:block;flex:none}
-  .repo small{display:block;font-size:12px;color:#8b9ab5;font-weight:400}
-  .repo-upd{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 15px;
-            border-radius:12px;text-decoration:none;font-size:13.5px;font-weight:800;letter-spacing:.5px;white-space:nowrap;
-            color:#ffe0b0;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);
-            transition:background .16s ease,border-color .16s ease}
-  .repo-upd:hover{background:rgba(255,176,32,.2);border-color:rgba(255,176,32,.65)}
-  .sign{margin:20px 0 0;padding:12px 18px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
-        letter-spacing:.5px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.05)}
-  .sign b{font-size:19px;font-weight:900;color:#eef2fa}
-  .sign i{font-size:12.5px;font-weight:600;color:#9aa6bb;font-style:normal}
-  .meta a{color:#7fb6ff;text-decoration:none}
-  @media (max-width:520px){
-    h1{font-size:24px}.card{padding:26px 20px 22px}.play{width:100%;justify-content:center}
-    .repo-wrap{flex-direction:column}.repo-upd{padding:12px 14px}
+  .hero .ver{
+    position:absolute;right:14px;top:14px;z-index:2;
+    padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;
+    color:#ffcf9e;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.16)
   }
+  .hero .info{position:relative;z-index:2;margin:0;padding:14px 16px 16px}
+  .hero .name{font-size:24px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hero .name span{font-size:12px;font-weight:600;color:#8d95a6;letter-spacing:.02em}
+  .hero .desc{font-size:13px;color:#a8b0c0;margin:0 0 12px;line-height:1.5}
+  .hero .cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    height:48px;border-radius:14px;font-size:16px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,#ff9a3d,#f5570b);
+    box-shadow:0 10px 22px rgba(245,87,11,.32);
+  }
+  .hero .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .hero .tags i{
+    font-style:normal;font-size:11px;color:#9aa3b4;padding:4px 9px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07)
+  }
+
+  .sec{display:flex;align-items:center;gap:8px;margin:26px 0 12px}
+  .sec b{width:4px;height:15px;border-radius:2px;background:linear-gradient(180deg,#ff9a3d,#f5570b)}
+  .sec h2{font-size:16px;margin:0;font-weight:800}
+  .sec em{font-style:normal;font-size:12px;color:#71798a;margin-left:auto}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .ghost{
+    border-radius:16px;padding:18px 14px;min-height:112px;
+    display:flex;flex-direction:column;justify-content:center;gap:8px;
+    background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px dashed rgba(255,255,255,.13);color:#6d7585
+  }
+  .ghost .t{font-size:14px;font-weight:700;color:#8b93a3}
+  .ghost .s{font-size:11px;line-height:1.5}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .st{
+    border-radius:14px;padding:14px 10px;text-align:center;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)
+  }
+  .st b{display:block;font-size:22px;font-weight:800;color:#ffb072;line-height:1.2}
+  .st span{font-size:11px;color:#8d95a6;white-space:nowrap}
+  .about{font-size:13px;color:#8d95a6;line-height:1.7;margin:14px 2px 0}
+
+  .foot{
+    margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    font-size:12px;color:#6d7585
+  }
+  .foot a{color:#9aa3b4;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:1px}
+  .foot b{color:#c9cfdb}
+
+  #bootSplash{
+    position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:16px;
+    background:radial-gradient(120% 90% at 50% 0%,#252a3a,#12141c 62%);
+    color:#e8eaf0;transition:opacity .45s ease
+  }
+  #bootSplash .bi{width:78px;height:78px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transition:opacity .3s ease}
+  #bootSplash .bt{font-size:16px;font-weight:700;letter-spacing:.05em}
+  #bootSplash .bw{width:132px;height:4px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+  #bootSplash .bb{width:8%;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,#f5570b);transition:width .3s ease}
+  #bootSplash .bs{font-size:12px;color:#8d95a6}
 </style>
 </head>
 <body>
-<div class="bg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt=""></div>
-<div class="card">
-  <h1>🥕 萝卜乐子<span class="ver">V6.0.7</span></h1>
-  <p class="sub">方块世界，随便造 · 27 款 2D / 3D 小游戏 · 单文件运行</p>
-  <img class="cover" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W5AabLgHoozbZ2xLbJgchIf6nOf" alt="游戏截图">
-  <div class="tags">
-    <span class="tag">3D 自由视角</span>
-    <span class="tag">27 款 · 每款 30 关</span>
-    <span class="tag">6 套皮肤</span>
-    <a class="tag-link" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=save" target="_blank" rel="noopener">📥 存档导入导出 ›</a>
-    <a class="tag-link" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n?to=cheat" target="_blank" rel="noopener">🎮 作弊码 ›</a>
-    <span class="tag">微信 / QQ 内也能玩</span>
-  </div>
-  <a class="play" href="https://4mqqh6wh3g8r1.doubao.link/app/app_17kwq4rjw4n" target="_blank" rel="noopener">▶ 开始游戏</a>
-  <div class="repo-wrap">
-    <a class="repo" href="https://github.com/ens6666/luobo-lezi" target="_blank" rel="noopener">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/It8lbCYxyoHTAvxJiQtcrJmynUg" alt="萝卜乐子">
-      <span>查看源码仓库<small>萝卜乐子 · 单文件 HTML 源码</small></span>
-    </a>
-    <a class="repo-upd" href="changelog.html">📜 更新日志 ›</a>
-  </div>
-  <p class="meta">单文件 HTML，一个文件就是整个游戏：线上点「开始游戏」即可，需要离线文件找作者拿 <code>萝卜乐子 V6.0.7.html</code>。</p>
-  <div class="sign"><b>作者：恩少</b><i>是包豆AI合成罢</i></div>
+
+<div id="bootSplash">
+  <img class="bi" src="https://ens6666.github.io/luobo-lezi/assets/img01-v2.png" alt="" onload="this.style.opacity=1">
+  <div class="bt">恩少的神秘小游戏酷</div>
+  <div class="bw"><div class="bb" id="bootBar"></div></div>
+  <div class="bs" id="bootTxt">正在加载…</div>
 </div>
+
+<div class="wrap">
+  <div class="brand">
+    <img src="https://ens6666.github.io/luobo-lezi/assets/img01-v2.png" alt="恩少的神秘小游戏酷">
+    <h1>恩少的神秘小游戏酷</h1>
+  </div>
+  <p class="slogan">一个装满方块小游戏的角落 · 点点就玩，不用下载</p>
+
+  <a class="hero" href="https://ens6666.github.io/luobo-lezi/">
+    <div class="shot">
+      <span class="badge">🔥 主推</span>
+      <span class="ver">V6.1.3</span>
+      <img src="https://ens6666.github.io/luobo-lezi/assets/img04-v2.jpg" alt="萝卜乐子">
+    </div>
+    <div class="info">
+      <h2 class="name">🥕 萝卜乐子 <span>方块世界，随便造</span></h2>
+      <p class="desc">27 款 2D / 3D 小游戏 · 每款 30 关 · 存档跟着你走</p>
+      <div class="tags"><i>3D 自由视角</i><i>6 套皮肤</i><i>微信 / QQ 里也能玩</i></div>
+      <div class="cta">▶ 开始游戏</div>
+    </div>
+  </a>
+
+  <div class="sec"><b></b><h2>更多游戏</h2><em>陆续上架</em></div>
+  <div class="grid">
+    <div class="ghost"><div class="t">🔒 敬请期待</div><div class="s">下一款还在打磨，先玩萝卜乐子</div></div>
+    <div class="ghost"><div class="t">🔒 敬请期待</div><div class="s">有好点子可以找恩少提</div></div>
+  </div>
+
+  <div class="sec"><b></b><h2>关于这里</h2></div>
+  <div class="stats">
+    <div class="st"><b>1</b><span>款游戏</span></div>
+    <div class="st"><b>27</b><span>个小游戏</span></div>
+    <div class="st"><b>0</b><span>广告，免登录</span></div>
+  </div>
+  <p class="about">全部是恩少自己折腾出来的单文件小游戏，打开网址就能玩，进度存在你自己手机里。后面会一款一款往这儿加。</p>
+
+  <div class="foot">
+    <span>作者：<b>恩少</b> · 是包豆AI合成罢</span>
+    <a href="https://ens6666.github.io/luobo-lezi/changelog.html">更新日志 ›</a>
+  </div>
+</div>
+
+<script>
+/* 加载页：等整页所有图片下载 + 解码完成、且图片总数稳定后再撤 */
+(function(){
+  var sp=document.getElementById("bootSplash"), bar=document.getElementById("bootBar"), tx=document.getElementById("bootTxt");
+  if(!sp) return;
+  var t0=Date.now(), MIN=700, MAX=20000, finished=false, tick=null, stable=0, lastTotal=-1;
+
+  function frames(fn){ requestAnimationFrame(function(){ requestAnimationFrame(fn); }); }
+  function mark(img){ if(img.__rd) return; img.__rd=true; paint(); maybe(); }
+  function wait(img, tries){
+    tries=tries||0;
+    var done=false, to=null;
+    function settle(){ if(done) return; done=true; if(to) clearTimeout(to); frames(function(){ mark(img); }); }
+    function retry(){
+      if(done) return;
+      if(to) clearTimeout(to);
+      if(tries<3){
+        tries++;
+        var base=img.src.split("#")[0].split("?")[0];
+        img.src = base+"?r="+tries+"&t="+Date.now();
+        wait(img, tries);
+      }else settle();
+    }
+    to=setTimeout(retry, 8000);
+    var p=null;
+    try{ p = img.decode ? img.decode() : null; }catch(e){ p=null; }
+    if(p && p.then){ p.then(settle, retry); }
+    else if(img.complete && img.naturalWidth>0){ settle(); }
+    else if(img.complete && img.naturalWidth===0){ retry(); }
+    else{
+      img.addEventListener("load", settle, {once:true});
+      img.addEventListener("error", retry, {once:true});
+    }
+  }
+  function scan(){
+    var im=document.images, i, img;
+    for(i=0;i<im.length;i++){
+      img=im[i];
+      if(img.__seen) continue;
+      img.__seen=true;
+      try{ if(img.loading==="lazy") img.loading="eager"; }catch(e){}
+      wait(img, 0);
+    }
+  }
+  function stat(){
+    var im=document.images, i, t=0, r=0, real=true;
+    for(i=0;i<im.length;i++){
+      t++;
+      if(im[i].__rd) r++;
+      if(!(im[i].complete && im[i].naturalWidth>0)) real=false;
+    }
+    return {total:t, ready:r, real:real};
+  }
+  function paint(){
+    var s=stat(), p;
+    window.__bootStat = s.total+"/"+s.ready+(s.real?" real":"");
+    p = s.total ? (6 + 90*(s.ready/s.total)) : 6;
+    bar.style.width = Math.min(96, Math.max(6,p)).toFixed(1)+"%";
+    tx.textContent = s.total ? ("正在加载图片 "+s.ready+"/"+s.total) : "正在加载…";
+  }
+  function maybe(){
+    if(finished) return;
+    var s=stat();
+    if(s.total!==lastTotal){ lastTotal=s.total; stable=0; return; }
+    stable++;
+    if(document.readyState==="loading") return;
+    if(!s.total) return;
+    if(stable<8) return;
+    if(s.ready<s.total) return;
+    if(!s.real) return;
+    if(Date.now()-t0<MIN) return;
+    finish();
+  }
+  function finish(){
+    if(finished) return;
+    var s=stat();
+    if(!s.real && Date.now()-t0<MAX) return;
+    finished=true;
+    if(tick) clearInterval(tick);
+    bar.style.width="100%";
+    tx.textContent="马上开始";
+    setTimeout(function(){
+      sp.style.opacity="0";
+      setTimeout(function(){ if(sp.parentNode) sp.remove(); },460);
+    },200);
+  }
+  scan(); paint();
+  tick=setInterval(function(){ scan(); paint(); maybe(); },120);
+  document.addEventListener("DOMContentLoaded", function(){ scan(); paint(); maybe(); });
+  window.addEventListener("load", function(){ scan(); paint(); maybe(); });
+  setTimeout(function(){ scan(); paint(); if(!finished) finish(); }, MAX);
+})();
+</script>
 </body>
 </html>
